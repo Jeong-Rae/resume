@@ -1,0 +1,8 @@
+/node_modules/
+/dist/
+/.vercel/
+.env*
+/Resume-Design-System*/
+/Resume-Design-System.html
+/resume.pdf
+/config.toml
