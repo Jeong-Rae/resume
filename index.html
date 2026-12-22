@@ -34,6 +34,7 @@ a{color:inherit;text-decoration:none}
 a:hover{color:var(--point)}
 .lead{font-size:1.36em;line-height:1.4;font-weight:700;letter-spacing:-.035em;margin:2em 0 .45em}
 strong{color:var(--point);font-weight:750}
+.baseline{color:inherit;white-space:nowrap}
 h2{margin:1.4em 0 .85em;font-size:1.72em;font-weight:760}
 h2:first-child{margin-top:0}
 h3{font-size:1.2em}
@@ -140,7 +141,8 @@ tr>*:last-child{font-weight:700;background:var(--tint);color:var(--point)}
  section{margin:0;break-after:page}
  section:last-child{break-after:auto}
  .paper{aspect-ratio:auto;padding-block:10cqw 6cqw;letter-spacing:normal}
- .paper.project{padding-block:7cqw 4cqw;font-size:1.76cqw}
+ .paper.project{padding:7cqw 11cqw 4cqw;font-size:1.72cqw;line-height:1.52}
+ .project .workflow{width:85%;margin-inline:auto}
 }
 </style><body>
 
@@ -177,12 +179,12 @@ tr>*:last-child{font-weight:700;background:var(--tint);color:var(--point)}
 <section><div class="paper project">
 <h2>프로젝트</h2>
 <div class="kicker">구름 / 아케인(Arkain)</div>
-<h3 class="project-title">사용자 행동 기반 Feature Flag 실험 시스템</h3>
-<p class="result">작업 패턴에 따라 UI와 AI 모델을 달리 제공했습니다. 실험 참여자의 <strong>74%</strong>가 Agentic 기능을 더 많이 사용했고, 상위 플랜 전환율은 <strong>22%</strong>였습니다.</p>
+<h3 class="project-title">Agentic 기능 사용률 향상을 위한 개인화 실험 시스템</h3>
+<p class="result">사용자 행동 로그를 분석해 개인별로 AI 기능과 UI를 다르게 제공하는 실험 시스템을 개발했습니다. 실험 참여자의 <strong>74%</strong>가 Agentic 기능을 이전보다 더 많이 사용했으며, 상위 플랜 전환율은 <strong>22%</strong>를 기록했습니다.</p>
 <article>
-<h4>로그를 통합해 Agentic 기능 도입의 병목 찾기</h4>
-<p><b>문제</b><span>goorm IDE에서 Arkain으로 전환할 때 버튼과 알림을 통한 신기능 전환율은 약 15%였습니다. 화면 이벤트는 GTM에, 서버 요청과 오류는 Elastic에 흩어져 있어 사용자가 Agentic 기능을 시도하지 않았는지, 시도한 뒤 실패했는지 구분하기 어려웠습니다.</span></p>
-<p><b>설계</b><span>화면 이벤트와 서버 로그를 작업별 interactionId로 묶어 통합 관리했습니다. 행동을 시간순으로 연결해 기능을 쓰지 않은 경우와 실행에 실패한 경우를 구분했습니다.</span></p>
+<h4>사용자 행동 분석을 위한 로그 통합</h4>
+<p><b>문제</b><span>새로운 AI 기능을 출시하고 공지, Alert, Popover 등으로 안내했지만 신기능 전환율은 <strong class="baseline">약 15%</strong>에 그쳤습니다. 사용자가 AI 기능을 활용하지 않는 원인을 분석하고자 했으나, 화면 이벤트는 GTM에, 서버 요청과 오류는 Elastic에 분산되어 있어 사용자의 작업 맥락을 파악하기 어려웠습니다.</span></p>
+<p><b>설계</b><span>기능별 시작 이벤트를 정의하고 이후 발생하는 화면 조작, 서버 요청, 실행 결과를 동일한 interactionId로 묶었습니다. 각 이벤트의 행동 설명과 발생 시각을 통합 관리해 사용자의 의도와 작업 흐름을 분석할 수 있도록 했습니다.</span></p>
 <figure tabindex="0" class="workflow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 132" role="img" aria-labelledby="arkain-interaction-title arkain-interaction-desc">
   <title id="arkain-interaction-title">분산 로그를 인터랙션 단위로 통합</title>
   <desc id="arkain-interaction-desc">기능별 시작 이벤트를 기준으로 GTM과 Elastic의 관련 이벤트를 같은 interactionId로 묶습니다.</desc>
@@ -211,8 +213,8 @@ tr>*:last-child{font-weight:700;background:var(--tint);color:var(--point)}
 </svg></figure>
 </article>
 <article>
-<h4>행동 패턴에 따라 기능과 UI를 다르게 제공하기</h4>
-<p><b>분석</b><span>Claude 3.7 Sonnet과 o3로 작업 로그 30만 건을 분석했습니다. LLM이 생성한 필터로 행동 패턴이 비슷한 사용자를 묶고 중복 그룹을 제거해 실험 대상을 좁혔습니다.</span></p>
+<h4>LLM 기반 사용자 그룹화 및 개인화 실험</h4>
+<p><b>분석</b><span>Claude 3.7 Sonnet과 o3로 약 30만 건의 작업 로그를 분석했습니다. LLM이 행동 패턴별 필터 스크립트를 동적으로 생성하고, 유사한 행동을 보이는 사용자를 그룹화하도록 구현했습니다. 중복 그룹을 필터링해 실험 대상과 기능 제안의 중복을 줄였습니다.</span></p>
 <figure tabindex="0" class="workflow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 224" role="img" aria-labelledby="arkain-experiment-title arkain-experiment-desc">
   <title id="arkain-experiment-title">실험 그룹 추출부터 결과 재분석까지</title>
   <desc id="arkain-experiment-desc">LLM으로 로그 30만 건을 분석해 유사 행동을 묶고 중복 그룹을 제거합니다. 그룹별로 기능을 제공하고 사용량과 전환율을 다시 분석합니다.</desc>
@@ -241,9 +243,9 @@ tr>*:last-child{font-weight:700;background:var(--tint);color:var(--point)}
     <text x="252" y="214" fill="#007955" font-size="14">그룹별 사용량 / 플랜 전환 데이터 수집 후 재분석</text>
   </g>
 </svg></figure>
-<p><b>실험</b><span>AI를 쓰지 않던 사용자에게는 각자 자주 쓰는 패널에 Agentic 기능 버튼을 배치했습니다. 무료 플랜에서 생성한 코드의 테스트·빌드·배포·실행이 실패하면 같은 요청을 상위 모델로 다시 처리해 두 결과를 함께 보여줬습니다. 반복 작업에는 자동화 도구를 제공했습니다.</span></p>
-<p><b>운영</b><span>하루 두 번 Slack으로 받은 제안을 검토해 RPC와 Feature Flag로 UI와 개선 기능을 배포했습니다. 그룹별 사용량과 플랜 전환율을 다음 분석에 반영했습니다.</span></p>
-<p><b>한계</b><span>필터 조건 밖의 유사 행동은 놓칠 수 있었고, 그룹 간 UI 정책이 충돌하면 같은 사용자를 여러 실험에 포함하기 어려웠습니다.</span></p>
+<p><b>실험</b><span>AI 기능을 사용하지 않던 사용자에게는 각자 자주 사용하는 패널에 Agentic 기능을 배치했습니다. 반복 작업이 많은 사용자에게는 해당 작업을 자동화하는 에이전트 도구를 제공했습니다. 무료 플랜에서 생성된 코드의 테스트 / 빌드 / 배포 / 실행이 실패하면 동일한 요청을 상위 모델로 다시 처리해 두 모델의 결과를 직접 비교할 수 있도록 했습니다.</span></p>
+<p><b>운영</b><span>하루 두 번 Slack으로 실험 제안을 받아 내부 API와 RPC 기반 UI 변경으로 가능한 실험은 Feature Flag를 통해 즉시 적용했습니다. 신규 기능 개발이 필요한 제안은 스쿼드에서 검토하고, 데이터팀과 함께 그룹별 사용량과 플랜 전환율을 분석해 효과가 검증된 전략을 다음 실험에 반영했습니다.</span></p>
+<p><b>한계</b><span>동적으로 생성된 필터 조건에서 벗어난 유사 행동을 포착하기 어려웠으며, 그룹별 UI 정책이 충돌하는 경우 동일한 사용자를 여러 실험에 동시에 포함하기 어려웠습니다.</span></p>
 </article>
 </div></section>
 
