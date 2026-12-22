@@ -216,31 +216,40 @@ tr>*:last-child{font-weight:700;background:var(--tint);color:var(--point)}
 <h4>LLM 기반 사용자 그룹화 및 개인화 실험</h4>
 <p><b>분석</b><span>Claude 3.7 Sonnet과 o3로 약 30만 건의 작업 로그를 분석했습니다. LLM이 행동 패턴별 필터 스크립트를 동적으로 생성하고, 유사한 행동을 보이는 사용자를 그룹화하도록 구현했습니다. 중복 그룹을 필터링해 실험 대상과 기능 제안의 중복을 줄였습니다.</span></p>
 <figure tabindex="0" class="workflow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 224" role="img" aria-labelledby="arkain-experiment-title arkain-experiment-desc">
-  <title id="arkain-experiment-title">실험 그룹 추출부터 결과 재분석까지</title>
-  <desc id="arkain-experiment-desc">LLM으로 로그 30만 건을 분석해 유사 행동을 묶고 중복 그룹을 제거합니다. 그룹별로 기능을 제공하고 사용량과 전환율을 다시 분석합니다.</desc>
+  <title id="arkain-experiment-title">사용자 행동 분석과 개인화 실험의 순환 과정</title>
+  <desc id="arkain-experiment-desc">작업 로그 30만 건을 LLM으로 분석해 유사 행동을 그룹화하고 중복 그룹을 제거합니다. 각 행의 행동에 맞춰 Feature Flag로 기능을 제공하고, 그룹별 사용량과 플랜 전환율을 다음 분석에 반영합니다.</desc>
   <rect width="600" height="224" rx="8" fill="#f9fafb"/>
-  <g font-family="Pretendard, Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="14.5" font-weight="500" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#333d4b" text-anchor="middle">
-
-    <g fill="none" stroke="#97aaa5" stroke-width="1.2">
-      <path d="M171 38H189l-4 -4m4 4 -4 4M367 38H385l-4 -4m4 4 -4 4"/>
-      <path d="M488 70V82l-4 -4m4 4 4 -4"/>
+  <g font-family="Pretendard, Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="14" font-weight="500" fill="#333d4b" text-anchor="middle">
+    <rect x="10" y="14" width="108" height="154" rx="6" fill="white" stroke="#e5e8eb"/>
+    <rect x="144" y="14" width="134" height="154" rx="6" fill="#eafaf4" stroke="#bce8da"/>
+    <rect x="304" y="14" width="286" height="154" rx="6" fill="white" stroke="#e5e8eb"/>
+    <g fill="none" stroke="#97aaa5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M124 91h14l-4 -4m4 4 -4 4M284 91h14l-4 -4m4 4 -4 4"/>
+      <path d="M314 51H580M314 90H580M314 129H580" stroke="#e5e8eb" stroke-width="1"/>
+      <path d="M429 71h14l-4 -4m4 4 -4 4M429 110h14l-4 -4m4 4 -4 4M429 149h14l-4 -4m4 4 -4 4"/>
+      <path d="M520 174v14q0 8 -8 8H72q-8 0 -8 -8v-14l-4 4m4 -4 4 4" stroke="#46ad92"/>
     </g>
-    <path d="M488 175V184Q488 192 480 192H26Q18 192 18 184V46Q18 38 26 38H37l-4 -4m4 4 -4 4" fill="none" stroke="#63bba1" stroke-width="1.2"/>
-    <rect x="44" y="12" width="120" height="52" rx="6" fill="white" stroke="#e5e8eb"/>
-    <rect x="196" y="12" width="164" height="52" rx="6" fill="#eafaf4" stroke="#bce8da"/>
-    <rect x="392" y="12" width="192" height="52" rx="6" fill="white" stroke="#e5e8eb"/>
-    <g font-size="14">
-      <text x="104" y="33" fill="#333d4b">작업 로그</text><text x="104" y="53" fill="#4e5968">30만 건</text>
-      <text x="278" y="33" font-weight="600" fill="#007955">LLM 패턴 분석</text><text x="278" y="53">유사 행동 그룹화</text>
-      <text x="488" y="33">중복 그룹 제거</text><text x="488" y="53">Feature Flag 적용</text>
+    <g font-weight="650">
+      <text x="64" y="85">작업 로그</text>
+      <text x="211" y="68" fill="#007955">LLM 행동 분석</text>
+      <text x="366" y="38">사용자 그룹</text>
+      <text x="516" y="38">Feature Flag 적용</text>
     </g>
-    <rect x="44" y="88" width="540" height="80" rx="6" fill="white" stroke="#e5e8eb"/>
-    <path d="M224 100V156M404 100V156" stroke="#e5e8eb"/>
-    <g font-size="13.5" font-weight="450" fill="#4e5968">
-      <text x="134" y="114">AI 기능 미사용</text><text x="314" y="114">생성 코드 실행 실패</text><text x="494" y="114">같은 작업 반복</text>
+    <text x="64" y="107">약 30만 건</text>
+    <text x="211" y="95">유사 행동 그룹화</text>
+    <text x="211" y="117">중복 그룹 제거</text>
+    <g font-size="13" fill="#4e5968">
+      <text x="366" y="75">AI 기능 미사용</text>
+      <text x="366" y="114">같은 작업 반복</text>
+      <text x="366" y="153">생성 코드 실행 실패</text>
     </g>
-    <text x="134" y="144">자주 쓰는 패널에 AI 버튼</text><text x="314" y="144">상위 모델 결과 제공</text><text x="494" y="144">반복 작업 자동화 도구</text>
-    <text x="252" y="214" fill="#007955" font-size="14">그룹별 사용량 / 플랜 전환 데이터 수집 후 재분석</text>
+    <g font-size="13">
+      <text x="516" y="75">맞춤형 AI 버튼 배치</text>
+      <text x="516" y="114">자동화 도구 제공</text>
+      <text x="516" y="153">상위 모델 결과 제공</text>
+    </g>
+    <rect x="136" y="182" width="312" height="28" fill="#f9fafb"/>
+    <text x="292" y="201" fill="#007955">그룹별 사용량 / 플랜 전환율을 다음 분석에 반영</text>
   </g>
 </svg></figure>
 <p><b>실험</b><span>AI 기능을 사용하지 않던 사용자에게는 각자 자주 사용하는 패널에 Agentic 기능을 배치했습니다. 반복 작업이 많은 사용자에게는 해당 작업을 자동화하는 에이전트 도구를 제공했습니다. 무료 플랜에서 생성된 코드의 테스트 / 빌드 / 배포 / 실행이 실패하면 동일한 요청을 상위 모델로 다시 처리해 두 모델의 결과를 직접 비교할 수 있도록 했습니다.</span></p>
