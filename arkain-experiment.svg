@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 224" role="img" aria-labelledby="arkain-experiment-title arkain-experiment-desc">
   <title id="arkain-experiment-title">실험 그룹 추출부터 결과 재분석까지</title>
-  <desc id="arkain-experiment-desc">작업 이력에 동적 필터를 적용해 그룹을 추출하고 그룹별로 기능을 제공한 뒤 사용량과 전환 데이터를 다음 분석에 반영합니다.</desc>
+  <desc id="arkain-experiment-desc">LLM으로 로그 30만 건을 분석해 유사 행동을 묶고 중복 그룹을 제거합니다. 그룹별로 기능을 제공하고 사용량과 전환율을 다시 분석합니다.</desc>
   <rect width="600" height="224" rx="8" fill="#f9fafb"/>
   <g font-family="Pretendard, Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="14.5" font-weight="500" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="#333d4b" text-anchor="middle">
 
@@ -13,16 +13,16 @@
     <rect x="196" y="12" width="164" height="52" rx="6" fill="#eafaf4" stroke="#bce8da"/>
     <rect x="392" y="12" width="192" height="52" rx="6" fill="white" stroke="#e5e8eb"/>
     <g font-size="14">
-      <text x="104" y="33" fill="#333d4b">작업 로그</text><text x="104" y="53" fill="#4e5968">약 10K 행</text>
-      <text x="278" y="33" font-weight="600" fill="#007955">LLM 패턴 분석</text><text x="278" y="53">동적 필터 생성 / 적용</text>
-      <text x="488" y="33">그룹 추출 / 기능 제안</text><text x="488" y="53">Feature Flag 적용</text>
+      <text x="104" y="33" fill="#333d4b">작업 로그</text><text x="104" y="53" fill="#4e5968">30만 건</text>
+      <text x="278" y="33" font-weight="600" fill="#007955">LLM 패턴 분석</text><text x="278" y="53">유사 행동 그룹화</text>
+      <text x="488" y="33">중복 그룹 제거</text><text x="488" y="53">Feature Flag 적용</text>
     </g>
     <rect x="44" y="88" width="540" height="80" rx="6" fill="white" stroke="#e5e8eb"/>
     <path d="M224 100V156M404 100V156" stroke="#e5e8eb"/>
     <g font-size="13.5" font-weight="450" fill="#4e5968">
-      <text x="134" y="114">생성 코드 빌드 실패</text><text x="314" y="114">특정 패널 자주 사용</text><text x="494" y="114">같은 작업 반복</text>
+      <text x="134" y="114">AI 기능 미사용</text><text x="314" y="114">생성 코드 실행 실패</text><text x="494" y="114">같은 작업 반복</text>
     </g>
-    <text x="134" y="144">모델별 결과 비교</text><text x="314" y="144">패널에 AI 버튼 추가</text><text x="494" y="144">에이전트 도구 제공</text>
+    <text x="134" y="144">자주 쓰는 패널에 AI 버튼</text><text x="314" y="144">상위 모델 결과 제공</text><text x="494" y="144">반복 작업 자동화 도구</text>
     <text x="252" y="214" fill="#007955" font-size="14">그룹별 사용량 / 플랜 전환 데이터 수집 후 재분석</text>
   </g>
 </svg>
