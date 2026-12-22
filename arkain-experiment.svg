@@ -1,35 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 224" role="img" aria-labelledby="arkain-experiment-title arkain-experiment-desc">
   <title id="arkain-experiment-title">사용자 행동 분석과 개인화 실험의 순환 과정</title>
-  <desc id="arkain-experiment-desc">작업 로그 300K건을 LLM으로 분석해 유사 행동을 그룹화하고 중복 그룹을 제거합니다. 각 행의 행동에 맞춰 Feature Flag로 기능을 제공하고, 그룹별 사용량과 플랜 전환율을 다음 분석에 반영합니다.</desc>
+  <desc id="arkain-experiment-desc">작업 로그 300K건을 LLM으로 분석해 유사 행동을 그룹화하고 중복 그룹을 제거합니다. 각 그룹의 행동에 맞춰 Feature Flag로 기능을 제공하고, 그룹별 사용량과 플랜 전환율을 다음 분석에 반영합니다.</desc>
   <rect width="600" height="224" rx="8" fill="#f9fafb"/>
   <g font-family="Pretendard, Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="14" font-weight="500" fill="#333d4b" text-anchor="middle">
     <rect x="10" y="14" width="108" height="154" rx="6" fill="white" stroke="#e5e8eb"/>
     <rect x="144" y="14" width="134" height="154" rx="6" fill="#eafaf4" stroke="#bce8da"/>
-    <rect x="304" y="14" width="286" height="154" rx="6" fill="white" stroke="#e5e8eb"/>
     <g fill="none" stroke="#97aaa5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M124 91h14l-4 -4m4 4 -4 4M284 91h14l-4 -4m4 4 -4 4"/>
-      <path d="M314 51H580M314 90H580M314 129H580" stroke="#e5e8eb" stroke-width="1"/>
-      <path d="M429 71h14l-4 -4m4 4 -4 4M429 110h14l-4 -4m4 4 -4 4M429 149h14l-4 -4m4 4 -4 4"/>
-      <path d="M520 174v14q0 8 -8 8H72q-8 0 -8 -8v-14l-4 4m4 -4 4 4" stroke="#46ad92"/>
+      <path d="M124 91h14l-4 -4m4 4 -4 4"/>
+      <path d="M278 102H298M288 102V61Q288 55 294 55H298M288 102V143Q288 149 294 149H298"/>
+      <path d="M294 51l4 4 -4 4M294 98l4 4 -4 4M294 145l4 4 -4 4"/>
+      <path d="M520 174v14q0 8 -8 8H72q-8 0 -8 -8v-14" stroke="#46ad92" stroke-dasharray="5 4"/>
+      <path d="M60 178l4 -4 4 4" stroke="#46ad92"/>
     </g>
     <g font-weight="650">
       <text x="64" y="85">작업 로그</text>
       <text x="211" y="68" fill="#007955">LLM 행동 분석</text>
-      <text x="366" y="38">사용자 그룹</text>
-      <text x="516" y="38">Feature Flag 적용</text>
+      <text x="447" y="25">사용자 그룹별 Feature Flag 적용</text>
     </g>
     <text x="64" y="107">300K</text>
     <text x="211" y="95">유사 행동 그룹화</text>
     <text x="211" y="117">중복 그룹 제거</text>
-    <g font-size="13" fill="#4e5968">
-      <text x="366" y="75">AI 기능 미사용</text>
-      <text x="366" y="114">같은 작업 반복</text>
-      <text x="366" y="153">생성 코드 실행 실패</text>
+    <g transform="translate(304 55)" font-size="13">
+      <rect y="-19" width="286" height="38" rx="7" fill="white" stroke="#dfe5e9"/>
+      <text x="62" y="4.5" fill="#4e5968">AI 기능 미사용</text>
+      <path d="M125 0h14l-4 -4m4 4 -4 4" fill="none" stroke="#46ad92" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="212" y="4.5" font-weight="600">맞춤형 AI 버튼 배치</text>
     </g>
-    <g font-size="13">
-      <text x="516" y="75">맞춤형 AI 버튼 배치</text>
-      <text x="516" y="114">자동화 도구 제공</text>
-      <text x="516" y="153">상위 모델 결과 제공</text>
+    <g transform="translate(304 102)" font-size="13">
+      <rect y="-19" width="286" height="38" rx="7" fill="white" stroke="#dfe5e9"/>
+      <text x="62" y="4.5" fill="#4e5968">같은 작업 반복</text>
+      <path d="M125 0h14l-4 -4m4 4 -4 4" fill="none" stroke="#46ad92" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="212" y="4.5" font-weight="600">자동화 도구 제공</text>
+    </g>
+    <g transform="translate(304 149)" font-size="13">
+      <rect y="-19" width="286" height="38" rx="7" fill="white" stroke="#dfe5e9"/>
+      <text x="62" y="4.5" fill="#4e5968">생성 코드 실행 실패</text>
+      <path d="M125 0h14l-4 -4m4 4 -4 4" fill="none" stroke="#46ad92" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="212" y="4.5" font-weight="600">상위 모델 결과 제공</text>
     </g>
     <rect x="136" y="182" width="312" height="28" fill="#f9fafb"/>
     <text x="292" y="201" fill="#007955">그룹별 사용량 / 플랜 전환율을 다음 분석에 반영</text>
