@@ -1,6 +1,6 @@
 /node_modules/
 /dist/
-/.vercel/
+.vercel
 .env*
 /Resume-Design-System*/
 /Resume-Design-System.html
